@@ -1,11 +1,31 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "fraction-worksheet-generator"
-version = "0.1.0"
+version = "0.2.0"
+description = "Printable fraction worksheets with exact answers and step-by-step solutions, in English and Serbian."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Zlatko Mehonjić" }]
 requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "ruff>=0.5", "markdown-it-py>=3.0"]
+
+[project.scripts]
+fraction-gen = "fraction_gen.cli:main"
 
 [tool.pytest.ini_options]
 pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]

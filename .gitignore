@@ -1,4 +1,10 @@
 __pycache__/
 *.py[cod]
 .pytest_cache/
-*.html
+.venv/
+dist/
+build/
+*.egg-info/
+
+# worksheets generated in the project folder (the examples/ folder is kept)
+/*.html
